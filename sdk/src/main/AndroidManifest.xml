@@ -26,7 +26,7 @@
             android:name=".WebLinkActivity"
             android:theme="@style/ArgyleTheme"
             android:windowSoftInputMode="adjustResize"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|locale|layoutDirection|fontScale|density"
             android:exported="false" />
     </application>
 

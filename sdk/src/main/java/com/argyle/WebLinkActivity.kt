@@ -54,7 +54,12 @@ internal class WebLinkActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         val config = ArgyleLink.config
-        if (savedInstanceState?.getBoolean(KEY_CREATED) == true || config == null) {
+        if (savedInstanceState?.getBoolean(KEY_CREATED) == true) {
+            config?.onClose?.invoke()
+            finish()
+            return
+        }
+        if (config == null) {
             finish()
             return
         }
