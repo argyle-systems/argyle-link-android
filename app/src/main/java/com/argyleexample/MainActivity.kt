@@ -32,7 +32,7 @@ class MainActivity : AppCompatActivity() {
             userToken = USER_TOKEN
         ).apply {
             // accountId = "USER_ACCOUNT_ID" // Specify to take the user directly to the account
-            // customizationId = "00000000"  // Specify to use customization https://docs.argyle.com/guides/docs/customize
+            // flowId = "00000000"  // Specify to use customization https://docs.argyle.com/guides/docs/customize
             // ddsConfig = "YOUR_DDS_CONFIG" // Specify to use direct deposit switching https://docs.argyle.com/guides/docs/direct-deposit-switching
             // items = listOf("item_000001000", "item_000001022")  // Specify to limit search to the specified items only
 
