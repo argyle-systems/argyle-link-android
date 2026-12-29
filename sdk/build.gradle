@@ -1,0 +1,102 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.android'
+    id 'maven-publish'
+    id 'signing'
+}
+
+android {
+    namespace 'com.argyle'
+    compileSdk 36
+
+    defaultConfig {
+        minSdk 26
+        consumerProguardFiles 'consumer-rules.pro'
+        buildConfigField 'String', 'VERSION_NAME', "\"${project.version}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    kotlin {
+        compilerOptions {
+            jvmTarget = JvmTarget.JVM_11
+        }
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+
+    publishing {
+        singleVariant('release') {
+            withSourcesJar()
+        }
+    }
+
+    resourcePrefix 'arg_'
+}
+
+dependencies {
+    implementation 'androidx.activity:activity-ktx:1.12.2'
+    implementation 'androidx.core:core-ktx:1.17.0'
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20250517'
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            release(MavenPublication) {
+                from components.release
+                groupId = 'com.argyle'
+                artifactId = 'argyle-link-android'
+                version = project.version
+
+                pom {
+                    name = 'Argyle Android SDK'
+                    description = 'The Android Link SDK provides a quick and easy way to integrate Argyle Link into your Android app.'
+                    inceptionYear = '2022'
+                    url = 'https://github.com/argyle-systems/argyle-link-android'
+                    licenses {
+                        license {
+                            name = 'The Apache License, Version 2.0'
+                            url = 'http://www.apache.org/licenses/LICENSE-2.0.txt'
+                            distribution = 'http://www.apache.org/licenses/LICENSE-2.0.txt'
+                        }
+                    }
+                    developers {
+                        developer {
+                            id = 'argyle'
+                            name = 'Argyle'
+                            url = 'developers@argyle.com'
+                        }
+                    }
+                    scm {
+                        url = 'https://github.com/argyle-systems/argyle-link-android'
+                        connection = 'scm:git:git://github.com/argyle-systems/argyle-link-android.git'
+                        developerConnection = 'scm:git:ssh://git@github.com/argyle-systems/argyle-link-android.git'
+                    }
+                }
+            }
+        }
+    }
+
+    // Release builds pass the ASCII-armored key and its passphrase as Gradle properties
+    def signingKey = providers.gradleProperty('signingKey').orNull
+    if (signingKey != null) {
+        signing {
+            useInMemoryPgpKeys(signingKey, providers.gradleProperty('signingPassword').orNull)
+            sign publishing.publications.release
+        }
+    }
+}

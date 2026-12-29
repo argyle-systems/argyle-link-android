@@ -6,7 +6,7 @@ Argyle’s Android Link SDK provides a way to integrate [Link](https://argyle.co
 
 ```
 android {
-    compileSdk 34
+    compileSdk 36
     defaultConfig {
         minSdk 26
         ...
@@ -26,9 +26,9 @@ dependencies {
 
 ## Implementing Link
 
+Link runs [web Link](https://argyle.com/docs/link/overview) in a `WebView`, so new Link features don't need an SDK update.
 
-1. Log-in to Console and retrieve a copy of your [Link key](https://console.argyle.com/link-key)
-2. Create a user token:
+1. Create a user token:
 - **New users**
     1. Create a new user by sending a **POST** to the [users endpoint](https://docs.argyle.com/guides/reference/create-a-user) of the Argyle API
     2. The response payload will include an `id` and `user_token`
@@ -39,18 +39,12 @@ dependencies {
         - Include the `id` of the user in the request body as a JSON object in the format `{"user": "<id>"}`
     2. A `user_token` will be included in the response payload
     3. Initialize Link by passing the `user_token` as the value for the `userToken` parameter
-1. Initialize Link using the Link key and user token. 
-
-<aside>
-ℹ️ Make sure the Link key matches the environment of the `sandbox` parameter.
-
-</aside>
+2. Initialize Link using the user token.
 
 Example Link initialization for Android:
 
 ```kotlin
 val config = LinkConfig(
-    linkKey = "YOUR_LINK_KEY",
     userToken = "USER_TOKEN",
     sandbox = true // Set to false for production environment.
 )
@@ -76,3 +70,13 @@ config.onTokenExpired = { handler ->
 
 ArgyleLink.start(context, config)
 ```
+
+## Running the example app
+
+`app/` uses the SDK module from this checkout (`:sdk`), so it also works for trying out SDK changes:
+
+1. Open the repository root in Android Studio
+2. Set `USER_TOKEN` in `app/src/main/java/com/argyleexample/MainActivity.kt` to a sandbox user token - don't commit it
+3. Run the `app` configuration on an emulator or device
+
+Run the unit tests with `./gradlew :sdk:testDebugUnitTest`.

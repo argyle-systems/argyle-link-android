@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+</head>
+<body>
+<script type="text/javascript">
+  function argyleCloseNatively(errorMessage) {
+    const bridge = window.ArgyleAndroidNativeSdkBridge
+    if (errorMessage) {
+      bridge.onCallbackHandle('onError', JSON.stringify({ errorType: 'generic', errorMessage }))
+    }
+    bridge.onCallbackHandle('onClose', JSON.stringify({}))
+    bridge.onActionCloseSdk()
+  }
+</script>
+<script src="__WEB_LINK_URL__" onerror="argyleCloseNatively('Failed to load Link')"></script>
+<script type="text/javascript">
+  if (typeof Argyle !== 'undefined') {
+    window.argyle = Argyle.create({
+      // ARGYLE_INIT_PARAMS
+    })
+    window.argyle.open()
+  }
+</script>
+</body>
+</html>
