@@ -133,13 +133,13 @@ internal class WebLinkActivity : ComponentActivity() {
     }
 
     fun closeLink() {
-        evaluateJavascript("window.argyle.close();")
+        evaluateJavascript("window.argyle ? window.argyle.close() : argyleCloseNatively();")
     }
 
     private fun closeFromBack() {
         val webView = webView ?: return finishWithOnClose()
         webView.evaluateJavascript(
-            "(function() { if (window.argyle && window.argyle.close) { window.argyle.close(); return true; } return false; })();"
+            "(function() { if (window.argyle) { window.argyle.close(); return true; } if (typeof argyleCloseNatively === 'function') { argyleCloseNatively(); return true; } return false; })();"
         ) { result ->
             if (result != "true") finishWithOnClose()
         }

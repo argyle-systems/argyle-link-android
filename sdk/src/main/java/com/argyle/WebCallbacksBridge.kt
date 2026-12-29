@@ -170,7 +170,7 @@ private fun parseLinkError(body: JSONObject): LinkError {
 
 private fun parseFormData(body: JSONObject) =
     FormData(
-        accountId = body.getString("accountId"),
+        accountId = if (body.isNull("accountId")) "" else body.getString("accountId"),
         userId = body.getString("userId")
     )
 

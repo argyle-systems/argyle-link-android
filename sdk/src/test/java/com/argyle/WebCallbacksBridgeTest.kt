@@ -52,4 +52,24 @@ class WebCallbacksBridgeTest {
             .handle("onTokenExpired", "{}")
         assertEquals(listOf("window.argyleInterfaceOnTokenUpdate(\"new'token\");"), evaluated)
     }
+
+    @Test
+    fun handle_documentsSubmittedWithoutAccount() {
+        var received: FormData? = null
+        val config = LinkConfig(userToken = "token", sandbox = true).apply {
+            onDocumentsSubmitted = { received = it }
+        }
+        WebCallbacksBridge.build("Bridge", config) {}
+            .handle("onDocumentsSubmitted", """{"accountId": null, "userId": "u"}""")
+        assertEquals(FormData(accountId = "", userId = "u"), received)
+    }
+
+    @Test
+    fun page_closesNativelyWhenWebLinkFailsToLoad() {
+        val html = java.io.File("src/main/assets/arg_web_link.html").readText()
+        assertTrue(html.contains("// ARGYLE_INIT_PARAMS"))
+        assertTrue(html.contains("""onerror="argyleCloseNatively("""))
+        assertTrue(html.contains("typeof Argyle !== 'undefined'"))
+        assertTrue(html.contains("window.ArgyleAndroidNativeSdkBridge"))
+    }
 }
