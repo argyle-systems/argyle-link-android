@@ -85,7 +85,7 @@ internal class WebLinkActivity : ComponentActivity() {
             WindowInsetsCompat.CONSUMED
         }
 
-        onBackPressedDispatcher.addCallback(this) { finish() }
+        onBackPressedDispatcher.addCallback(this) { closeFromBack() }
         ArgyleLink.activity = this
     }
 
@@ -134,6 +134,21 @@ internal class WebLinkActivity : ComponentActivity() {
 
     fun closeLink() {
         evaluateJavascript("window.argyle.close();")
+    }
+
+    private fun closeFromBack() {
+        val webView = webView ?: return finishWithOnClose()
+        webView.evaluateJavascript(
+            "(function() { if (window.argyle && window.argyle.close) { window.argyle.close(); return true; } return false; })();"
+        ) { result ->
+            if (result != "true") finishWithOnClose()
+        }
+    }
+
+    private fun finishWithOnClose() {
+        if (isFinishing) return
+        ArgyleLink.config?.onClose?.invoke()
+        finish()
     }
 
     fun onAppAvailabilityCheck(data: String) {

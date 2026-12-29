@@ -22,7 +22,12 @@ class ArgyleLink private constructor() {
                 return
             }
             this.config = config
-            context.startActivity(WebLinkActivity.newIntent(context))
+            try {
+                context.startActivity(WebLinkActivity.newIntent(context))
+            } catch (e: RuntimeException) {
+                this.config = null
+                throw e
+            }
         }
 
         fun close() {
